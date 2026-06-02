@@ -50,6 +50,10 @@
   --radius-xl: 44px;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: "Nunito", Arial, sans-serif;
   color: var(--color-text);
