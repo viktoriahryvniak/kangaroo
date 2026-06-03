@@ -1,387 +1,142 @@
-<section class="gallery">
-  <div class="container">
-    <div class="gallery__top">
-      <p class="gallery__eyebrow">Живі кадри з нашого дня</p>
+:root {
+  --gallery-bg: #fff8ec;
+  --gallery-card-bg: #ffffff;
+  --gallery-title-color: #26324d;
+  --gallery-text-color: #6f7c8f;
+  --gallery-accent-color: #f4a62a;
+  --gallery-green-color: #7bb35d;
+  --gallery-shadow: 0 18px 45px rgba(38, 50, 77, 0.14);
+}
 
-      <h2 class="gallery__title">
-        Тут дітям
-        <span class="gallery__title-accent">весело</span>, затишно і цікаво
-        <span class="gallery__title-icon">♡</span>
-      </h2>
+.gallery {
+  padding: 64px 0;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(244, 166, 42, 0.16), transparent 26%),
+    radial-gradient(circle at 88% 14%, rgba(123, 179, 93, 0.18), transparent 24%),
+    var(--gallery-bg);
+  overflow: hidden;
+}
 
-      <p class="gallery__text">
-        Фото з ігор, творчості, свят, прогулянок і маленьких перемог, які щодня
-        створюють атмосферу у «Кенгуру»
-      </p>
-      <dialog class="gallery-modal">
-        <button
-          class="gallery-modal__close"
-          type="button"
-          aria-label="Закрити фото"
-        >
-          ×
-        </button>
+.gallery .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
 
-        <img class="gallery-modal__image" src="" alt="" />
-      </dialog>
-    </div>
-    <div class="gallery__slider">
-      <button class="gallery__button gallery__button--prev" type="button">
-        Назад
-      </button>
+.gallery__top {
+  max-width: 760px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
 
-      <ul class="gallery__list">
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/applique.jpg"
-              alt="Аплікація"
-              loading="lazy"
-            />
-          </button>
-        </li>
+.gallery__eyebrow {
+  margin: 0 0 10px;
+  color: var(--gallery-green-color);
+  font-size: 14px;
+  font-weight: 800;
+}
 
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/arting.jpg"
-              alt="Малювання"
-              loading="lazy"
-            />
-          </button>
-        </li>
+.gallery__title {
+  margin: 0 0 16px;
+  color: var(--gallery-title-color);
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 900;
+}
 
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/autumn-leaf.jpg"
-              alt="Осінні листя"
-              loading="lazy"
-            />
-          </button>
-        </li>
+.gallery__title-accent,
+.gallery__title-icon {
+  color: var(--gallery-accent-color);
+}
 
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/bake-cookies.jpg"
-              alt="Випікання печива"
-              loading="lazy"
-            />
-          </button>
-        </li>
+.gallery__text {
+  margin: 0 auto;
+  max-width: 620px;
+  color: var(--gallery-text-color);
+  font-size: 16px;
+  line-height: 1.6;
+}
 
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/buckwheat-applique.jpg"
-              alt="Гречана аплікація"
-              loading="lazy"
-            />
-          </button>
-        </li>
+.gallery__slider {
+  position: relative;
+}
 
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/cook-day.jpg"
-              alt="День кулінарії"
-              loading="lazy"
-            />
-          </button>
-        </li>
+.gallery__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/cool-cook.jpg"
-              alt="Готування"
-              loading="lazy"
-            />
-          </button>
-        </li>
+.gallery__item {
+  border-radius: 28px;
+}
 
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/dance-circle.jpg"
-              alt="Танцювальний круг"
-              loading="lazy"
-            />
-          </button>
-        </li>
+.gallery__photo-button {
+  width: 100%;
+  padding: 0;
+  border: 8px solid var(--gallery-card-bg);
+  border-radius: 28px;
+  background-color: var(--gallery-card-bg);
+  box-shadow: var(--gallery-shadow);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
 
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/dancing.jpg"
-              alt="Танці"
-              loading="lazy"
-            />
-          </button>
-        </li>
+.gallery__photo-button:hover {
+  transform: translateY(-6px) rotate(-1deg);
+  box-shadow: 0 24px 55px rgba(38, 50, 77, 0.2);
+}
 
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/en-lang.jpg"
-              alt="Вивчення англійської мови"
-              loading="lazy"
-            />
-          </button>
-        </li>
+.gallery__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 20px;
+}
 
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/fun-with-animators.jpg"
-              alt="Розваги з аніматорами"
-              loading="lazy"
-            />
-          </button>
-        </li>
+.gallery__button {
+  display: none;
+}
 
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/graduation-day.jpg"
-              alt="День випуску"
-              loading="lazy"
-            />
-          </button>
-        </li>
+.gallery-modal {
+  width: min(92vw, 900px);
+  padding: 14px;
+  border: none;
+  border-radius: 28px;
+  background-color: #ffffff;
+}
 
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/graphomotor-skills.jpg"
-              alt="Графомоторні навички"
-              loading="lazy"
-            />
-          </button>
-        </li>
+.gallery-modal::backdrop {
+  background-color: rgba(38, 50, 77, 0.65);
+  backdrop-filter: blur(5px);
+}
 
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/happy-bee.jpg"
-              alt="Щаслива бджола"
-              loading="lazy"
-            />
-          </button>
-        </li>
+.gallery-modal__close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  color: #ffffff;
+  background-color: var(--gallery-accent-color);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
 
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/happy-bus.jpg"
-              alt="Веселий автобус"
-              loading="lazy"
-            />
-          </button>
-        </li>
-
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/happy-child.jpg"
-              alt="Щасливі діти"
-              loading="lazy"
-            />
-          </button>
-        </li>
-
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/happy-day.jpg"
-              alt="Щасливий день"
-              loading="lazy"
-            />
-          </button>
-        </li>
-
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/happy-letters.jpg"
-              alt="Веселі букви"
-              loading="lazy"
-            />
-          </button>
-        </li>
-
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/ladybug.jpg"
-              alt="Божа корівка"
-              loading="lazy"
-            />
-          </button>
-        </li>
-
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/letters.jpg"
-              alt="Букви"
-              loading="lazy"
-            />
-          </button>
-        </li>
-
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/plaing.jpg"
-              alt="Гра"
-              loading="lazy"
-            />
-          </button>
-        </li>
-
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/play-car.jpg"
-              alt="Гра в машинки"
-              loading="lazy"
-            />
-          </button>
-        </li>
-
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/play-cook.jpg"
-              alt="Гра в кулінарію"
-              loading="lazy"
-            />
-          </button>
-        </li>
-
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/play-outside.jpg"
-              alt="Гра на вулиці"
-              loading="lazy"
-            />
-          </button>
-        </li>
-
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/preparing-for-school.jpg"
-              alt="Підготовка до школи"
-              loading="lazy"
-            />
-          </button>
-        </li>
-
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/rec-sing.jpg"
-              alt="Запис пісні"
-              loading="lazy"
-            />
-          </button>
-        </li>
-
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/sandbox.jpg"
-              alt="Пісочниця"
-              loading="lazy"
-            />
-          </button>
-        </li>
-
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/santa.jpg"
-              alt="Святий Миколай"
-              loading="lazy"
-            />
-          </button>
-        </li>
-
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/sing.jpg"
-              alt="Спів"
-              loading="lazy"
-            />
-          </button>
-        </li>
-
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/snowman.jpg"
-              alt="Сніговик"
-              loading="lazy"
-            />
-          </button>
-        </li>
-
-        <li class="gallery__item">
-          <button class="gallery__photo-button" type="button">
-            <img
-              class="gallery__image"
-              src="img/cook-cakes.jpg"
-              alt="Випікання"
-              loading="lazy"
-            />
-          </button>
-        </li>
-      </ul>
-
-      <button class="gallery__button gallery__button--next" type="button">
-        Вперед
-      </button>
-    </div>
-  </div>
-
-  <dialog class="gallery-modal">
-    <button class="gallery-modal__close" type="button">×</button>
-
-    <img class="gallery-modal__image" src="" alt="" />
-  </dialog>
-</section>
+.gallery-modal__image {
+  display: block;
+  width: 100%;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 20px;
+}
