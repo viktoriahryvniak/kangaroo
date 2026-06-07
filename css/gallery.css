@@ -49,12 +49,12 @@
   background: linear-gradient(
     90deg,
     var(--color-primary),
-    var(--color-secondary)
+    var(--color-green)
   );
 }
 
 .gallery__title-accent {
-  color: var(--color-primary);
+  color: var(--color-green);
 }
 
 .gallery__text {
@@ -65,11 +65,7 @@
   line-height: 1.65;
 }
 
-.gallery__text-accent {
-  color: var(--color-green);
-  font-weight: 900;
-  font-size: 19px;
-}
+
 .gallery__today {
   display: flex;
   flex-wrap: wrap;

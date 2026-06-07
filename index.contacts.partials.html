@@ -1,15 +1,17 @@
-<section class="contacts">
+<section class="contacts" id="contacts">
   <div class="container">
     <div class="contacts__inner">
       <div class="contacts__content">
+        <p class="contacts__eyebrow">Екскурсія</p>
+
         <h2 class="contacts__title">
           Приходьте знайомитись із «Кенгуру»
-          <span class="contacts__title-icon">♡</span>
+          <span class="contacts__title-icon" aria-hidden="true">♡</span>
         </h2>
 
         <p class="contacts__text">
-          Зателефонуйте нам, і ми узгодимо зручний час для екскурсії, покажемо
-          простір, розкажемо про режим дня та відповімо на ваші запитання.
+          Узгодимо зручний час, покажемо простір, розкажемо про режим дня та
+          відповімо на ваші запитання.
         </p>
 
         <ul class="contacts__list">
@@ -20,19 +22,31 @@
       </div>
 
       <div class="contacts__card">
-        <span class="contacts__card-label">Зателефонуйте нам</span>
+        <span class="contacts__card-label">Звʼяжіться з нами</span>
 
         <a class="contacts__phone" href="tel:+380679495034">
           +38 (067) 949 50 34
         </a>
 
         <p class="contacts__card-text">
-          Ми відповімо на запитання та домовимось про зручний час зустрічі.
+          Оберіть зручний спосіб зв’язку — зателефонуйте або напишіть у
+          Telegram.
         </p>
 
-        <a class="contacts__button" href="tel:+380679495034">
-          Зателефонувати
-        </a>
+        <div class="contacts__actions">
+          <a class="contacts__button contacts__button--primary" href="tel:+380679495034">
+            Зателефонувати
+          </a>
+
+          <a
+            class="contacts__button contacts__button--secondary"
+            href="https://t.me/your_username"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Написати в Telegram
+          </a>
+        </div>
       </div>
     </div>
   </div>
