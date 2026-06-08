@@ -3,6 +3,7 @@
   background-color: var(--color-bg);
 }
 
+
 .program__inner {
   display: grid;
   grid-template-columns: 0.82fr 1.18fr;

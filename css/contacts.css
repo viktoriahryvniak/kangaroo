@@ -1,21 +1,65 @@
 .contacts {
-  padding: 54px 0 64px;
+  position: relative;
+  padding: 30px 0 50px;
   background-color: var(--color-bg);
+  overflow: hidden;
+  
 }
 
 .contacts__inner {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 0.82fr;
+  grid-template-columns: 1fr 0.86fr;
   gap: 48px;
   align-items: center;
-  padding: 52px 64px;
-  border-radius: 44px;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 248, 236, 0.72),
-    rgba(248, 223, 189, 0.28)
+  padding: 58px 66px;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 52px;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 131, 52, 0.13), transparent 30%),
+    radial-gradient(circle at 92% 78%, rgba(163, 191, 111, 0.18), transparent 34%),
+    linear-gradient(
+      135deg,
+      rgba(255, 248, 236, 0.88),
+      rgba(248, 223, 189, 0.42)
+    );
+  box-shadow:
+    0 26px 70px rgba(248, 223, 189, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68);
+  overflow: hidden;
+}
+
+.contacts__inner::before {
+  content: "";
+  position: absolute;
+  right: 48%;
+  bottom: -70px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 131, 52, 0.16),
+    transparent 70%
   );
-  box-shadow: 0 22px 60px rgba(248, 223, 189, 0.22);
+  pointer-events: none;
+}
+
+.contacts__inner::after {
+  content: "♡";
+  position: absolute;
+  right: 44px;
+  top: 36px;
+  color: rgba(255, 131, 52, 0.28);
+  font-size: 58px;
+  line-height: 1;
+  transform: rotate(12deg);
+}
+
+.contacts__content,
+.contacts__card {
+  position: relative;
+  z-index: 2;
 }
 
 .contacts__eyebrow {
@@ -33,25 +77,38 @@
   content: "";
   width: 7px;
   height: 7px;
+  flex-shrink: 0;
   border-radius: 50%;
   background-color: var(--color-primary);
 }
 
 .contacts__title {
-  max-width: 620px;
+  max-width: 640px;
   color: var(--color-heading);
-  font-size: 38px;
+  font-size: 40px;
   line-height: 1.12;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
 .contacts__title-icon {
-  display: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: 10px;
+  border-radius: 50%;
+  background-color: rgba(255, 131, 52, 0.13);
+  color: var(--color-primary);
+  font-size: 34px;
+  line-height: 1;
+  vertical-align: middle;
+  transform: rotate(-8deg) translateY(-3px);
 }
 
 .contacts__text {
-  margin-top: 22px;
+  margin-top: 20px;
   max-width: 610px;
   color: var(--color-text-soft);
   font-size: 17px;
@@ -79,35 +136,49 @@
   content: "✓";
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
   border-radius: 50%;
-  background-color: rgba(163, 191, 111, 0.16);
+  background-color: rgba(163, 191, 111, 0.18);
   color: var(--color-green);
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 900;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.contacts__decor {
+  position: absolute;
+  left: 55%;
+  bottom: -110px;
+  z-index: 1;
+  width: 350px;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 28px rgba(89, 65, 38, 0.12));
 }
 
 .contacts__card {
-  padding: 34px 38px;
-  max-width: 560px;
-  border: 1px solid rgba(255, 255, 255, 0.58);
-  border-radius: 34px;
-  background: rgba(255, 248, 236, 0.72);
+  max-width: 570px;
+  padding: 36px 38px;
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  border-radius: 38px;
+  background:
+    radial-gradient(circle at top left, rgba(255, 131, 52, 0.1), transparent 34%),
+    rgba(255, 250, 242, 0.86);
   box-shadow:
-    0 18px 46px rgba(248, 223, 189, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    0 22px 52px rgba(89, 65, 38, 0.08),
+    0 12px 30px rgba(255, 131, 52, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
 }
 
 .contacts__card-label {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  margin-bottom: 18px;
   color: var(--color-green);
   font-size: 15px;
   font-weight: 800;
-  margin-bottom: 18px;
 }
 
 .contacts__card-label::before {
@@ -120,9 +191,8 @@
 
 .contacts__phone {
   display: block;
-  margin-top: 0px;
   color: var(--color-heading);
-  font-size: 32px;
+  font-size: 34px;
   line-height: 1.15;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -141,15 +211,15 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 26px;
+  margin-top: 28px;
 }
 
 .contacts__button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 50px;
-  padding: 0 24px;
+  min-height: 52px;
+  padding: 0 26px;
   border-radius: 999px;
   font-size: 15px;
   font-weight: 800;
@@ -163,15 +233,77 @@
 .contacts__button--primary {
   background-color: var(--color-primary);
   color: var(--color-surface);
-  box-shadow: 0 12px 28px rgba(255, 131, 52, 0.18);
+  box-shadow: 0 14px 30px rgba(255, 131, 52, 0.2);
 }
 
 .contacts__button--secondary {
-  border: 2px solid rgba(255, 130, 52, 0.355);
+  border: 2px solid rgba(255, 131, 52, 0.28);
+  background: rgba(255, 248, 236, 0.62);
   color: var(--color-heading);
-   background: rgba(255, 248, 236, 0.55);
 }
 
 .contacts__button:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+}
+
+.contacts__button--primary:hover {
+  box-shadow: 0 18px 36px rgba(255, 131, 52, 0.28);
+}
+
+@media (max-width: 992px) {
+  .contacts__inner {
+    grid-template-columns: 1fr;
+    padding: 46px 34px;
+  }
+
+  .contacts__decor {
+    display: none;
+  }
+
+  .contacts__card {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .contacts {
+    padding: 48px 0 56px;
+  }
+
+  .contacts__inner {
+    padding: 38px 24px;
+    border-radius: 36px;
+  }
+
+  .contacts__inner::after {
+    display: none;
+  }
+
+  .contacts__title {
+    font-size: 32px;
+  }
+
+  .contacts__title-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 28px;
+  }
+
+  .contacts__text,
+  .contacts__card-text {
+    font-size: 16px;
+  }
+
+  .contacts__phone {
+    font-size: 28px;
+  }
+
+  .contacts__card {
+    padding: 28px 24px;
+    border-radius: 30px;
+  }
+
+  .contacts__button {
+    width: 100%;
+  }
 }
