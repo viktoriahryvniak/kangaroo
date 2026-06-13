@@ -52,20 +52,29 @@
   --radius-xl: 44px;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-
+html,
 body {
-  font-family: "Nunito", Arial, sans-serif;
-  color: var(--color-text);
-  background-color: var(--color-bg);
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+   font-family: "Baloo 2", "Nunito", Arial, sans-serif;
 }
 
 .container {
-  width: min(100% - 120px, 1440px);
+  width: min(100% - 32px, 1440px);
   margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: min(100% - 80px, 1440px);
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    width: min(100% - 120px, 1440px);
+  }
 }
 
 ul {

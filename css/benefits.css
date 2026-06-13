@@ -112,48 +112,68 @@
   .benefits__list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-
-  .benefits__item {
-    min-height: 250px;
-  }
 }
 
 @media (max-width: 768px) {
   .benefits {
-    padding: 54px 0;
+    padding: 44px 0;
   }
 
   .benefits__content {
-    justify-content: flex-start;
-    text-align: left;
-    margin-bottom: 30px;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    text-align: center;
   }
 
   .benefits__title {
-    font-size: 32px;
+    font-size: 30px;
+    line-height: 1.12;
   }
 
   .benefits__decor-icon {
-    width: 44px;
+    width: 40px;
   }
 
   .benefits__list {
     grid-template-columns: 1fr;
-    gap: 18px;
+    gap: 14px;
   }
 
   .benefits__item {
     min-height: auto;
-    padding: 28px 22px;
+    padding: 20px 16px;
+    border-radius: 22px;
   }
 
   .benefits__icon {
-    width: 78px;
-    height: 78px;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 14px;
   }
 
   .benefits__icon img {
-    width: 58px;
-    height: 58px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .benefits__item-title {
+    font-size: 16px;
+  }
+
+  .benefits__item-text {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+}
+
+@media (max-width: 420px) {
+  .benefits__title {
+    font-size: 27px;
+  }
+
+  .benefits__content {
+    align-items: flex-start;
   }
 }

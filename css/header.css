@@ -64,7 +64,7 @@
   width: 0;
   height: 2px;
   background: var(--color-primary);
-  transition: .3s;
+  transition: 0.3s;
   transform: translateX(-50%);
 }
 
@@ -82,4 +82,122 @@
   width: 280px;
   height: auto;
   max-width: none;
+}
+
+.header__burger {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: #f9deb9;
+  }
+  .hero {
+  background: linear-gradient(
+    to bottom,
+    #f8dfbd 0%,
+    #fdf0d8 20%,
+    #fef2dd 45%,
+    #fef2dd 100%
+  );
+}
+
+  .header__content {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header__logo-img {
+    width: 145px;
+    height: auto;
+  }
+
+  .header__nav,
+  .header__actions {
+    display: none;
+  }
+
+  .header__burger {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .header__burger span,
+  .header__burger::before,
+  .header__burger::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 2px;
+    border-radius: 999px;
+    background-color: var(--color-primary);
+  }
+
+  .header__burger::before {
+    transform: translateY(-7px);
+  }
+
+  .header__burger::after {
+    transform: translateY(7px);
+  }
+
+  .hero {
+    padding: 28px 0 48px;
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .hero__text {
+    max-width: 100%;
+  }
+
+  .hero__badge {
+    font-size: 14px;
+  }
+
+  .hero__title {
+    font-size: 42px;
+    line-height: 1.08;
+  }
+
+  .hero__description {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .hero__features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px 12px;
+  }
+
+  .hero__feature {
+    text-align: center;
+  }
+
+  .hero__image-wrap {
+    width: 100%;
+  }
+
+  .hero__image {
+    width: 100%;
+    border-radius: 32px;
+  }
 }
