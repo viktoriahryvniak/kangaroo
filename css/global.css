@@ -39,6 +39,37 @@
 
   --color-purple: #9b7bd8;
   --color-purple-soft: #efe7ff;
+   --color-header-start: #fff6eb;
+  --color-header-end: #ffe6c7;
+  --color-hero-bg: #f8dfbd;
+   --color-bg-cream: #fff7ec;
+  --color-bg-peach: #ffe0b8;
+  --color-accent-orange: #ff7a3d;
+  --color-accent-yellow: #ffc94a;
+  --color-accent-green: #9bd36a;
+  --color-accent-pink: #ffb6c8;
+  --color-text-dark: #3f365f;
+
+    --color-bg-cream: #fff7ec;
+  --color-bg-peach: #ffe8c8;
+  --color-photo-border: rgba(255, 255, 255, 0.7);
+  --color-photo-shadow: rgba(92, 67, 120, 0.14);
+
+    --color-bg-cream: #fff8ef;
+  --color-bg-peach: #ffe7c4;
+  --color-photo-card: rgba(255, 255, 255, 0.48);
+  --color-photo-border: rgba(255, 255, 255, 0.78);
+  --color-photo-shadow: rgba(64, 54, 95, 0.18);
+  --color-decor-yellow: #ffd66b;
+  --color-decor-pink: #ffc3d2;
+  --color-decor-green: #b7de8a;
+
+    --color-bg-cream: #fff8ef;
+  --color-bg-peach: #ffe7c4;
+  --color-photo-bg: rgba(255, 255, 255, 0.52);
+  --color-photo-border: rgba(255, 255, 255, 0.8);
+  --color-photo-shadow: rgba(64, 54, 95, 0.16);
+  --color-photo-accent: #ffd66b;
 
   /* Borders and shadows */
   --color-border: #f1e4d3;
@@ -58,6 +89,7 @@ body {
   overflow-x: hidden;
   overflow-y: auto;
    font-family: "Baloo 2", "Nunito", Arial, sans-serif;
+
 }
 
 .container {
@@ -76,6 +108,7 @@ body {
     width: min(100% - 120px, 1440px);
   }
 }
+
 
 ul {
   padding: 0;

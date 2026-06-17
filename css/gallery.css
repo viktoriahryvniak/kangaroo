@@ -1,8 +1,30 @@
+/* =========================================
+   GALLERY — DESKTOP
+   ========================================= */
+
 .gallery {
   position: relative;
-  padding: 40px 0 35px;
-  background-color: rgba(255, 131, 52, 0.08);
   overflow: hidden;
+  padding: 64px 0 78px;
+
+  /*
+    Яскравіший рівний фон без радіальних плям
+    і без ефекту відблиску.
+  */
+  background: linear-gradient(
+    180deg,
+    #ffe4bd 0%,
+    #ffe9ca 36%,
+    #ffedd5 70%,
+    #fff1df 100%
+  );
+}
+
+/*
+  Прибрані декоративні розмиті плями.
+*/
+.gallery::before {
+  display: none;
 }
 
 .gallery::after {
@@ -11,13 +33,16 @@
   left: 0;
   bottom: 0;
   z-index: 0;
+
   width: 100%;
-  height: 140px;
+  height: 105px;
+
   background: linear-gradient(
     180deg,
-    rgba(255, 131, 52, 0),
+    rgba(255, 241, 223, 0),
     var(--color-bg)
   );
+
   pointer-events: none;
 }
 
@@ -26,40 +51,41 @@
   z-index: 1;
 }
 
+/* =========================================
+   ВЕРХНЯ ЧАСТИНА
+   ========================================= */
+
 .gallery__top {
   position: relative;
   z-index: 3;
-  max-width: 880px;
-  margin-bottom: 30px;
+
+  max-width: 900px;
+  margin-bottom: 38px;
 }
 
 .gallery__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 18px;
-  color: var(--color-primary);
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-}
+  margin-bottom: 12px;
 
-.gallery__eyebrow::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: var(--color-primary);
+  color: var(--color-primary);
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .gallery__title {
-  max-width: 880px;
+  position: relative;
+  z-index: 2;
+
+  max-width: 780px;
   margin: 0;
+
   color: var(--color-heading);
-  font-size: 40px;
-  line-height: 1.14;
+  font-size: 44px;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
 .gallery__title-accent {
@@ -67,141 +93,227 @@
 }
 
 .gallery__text {
-  margin-top: 18px;
-  max-width: 750px;
+  position: relative;
+  z-index: 2;
+
+  max-width: 720px;
+  margin-top: 20px;
+
   color: var(--color-text-soft);
   font-size: 18px;
   line-height: 1.65;
 }
 
-.gallery__decor-kangaroo {
-  width: 520px;
-  margin-left: 800px;
-  margin-top: -280px;
-  pointer-events: none;
-  filter: drop-shadow(0 18px 28px rgba(89, 65, 38, 0.12));
+.gallery__text-accent {
+  color: var(--color-primary);
+  font-weight: 700;
 }
+
+/* =========================================
+   КЕНГУРУ — РОЗМІРИ НЕ ЗМІНЕНО
+   ========================================= */
+
+.gallery__decor-kangaroo {
+  position: absolute;
+  top: -55px;
+  right: -360px;
+
+  display: block;
+  width: 500px;
+  height: auto;
+  margin: 0;
+
+  pointer-events: none;
+
+  filter: drop-shadow(
+    0 20px 30px rgba(89, 65, 38, 0.14)
+  );
+}
+
+/* =========================================
+   ТЕГИ
+   ========================================= */
 
 .gallery__today {
+  position: relative;
+  right: auto;
+  z-index: 3;
+
   display: flex;
   flex-wrap: wrap;
-  gap: 25px;
-  margin-top: 35px;
+  align-items: center;
+  gap: 12px;
+
   max-width: 820px;
-  right: -80px;
-  position: relative;
+  margin-top: 30px;
 }
 
-
 .gallery__today span {
-  padding: 10px 18px;
-  border: 1px solid rgba(252, 195, 81, 0.685);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 43px;
+  padding: 9px 18px;
+
+  border: 1px solid rgba(255, 148, 47, 0.52);
   border-radius: 999px;
+
   color: var(--color-heading);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
-  box-shadow: 0 10px 24px rgba(79, 74, 122, 0.04);
+  line-height: 1.2;
+
+  box-shadow: 0 7px 16px rgba(89, 65, 38, 0.055);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background-color 0.25s ease;
 }
 
 .gallery__today span:nth-child(1),
 .gallery__today span:nth-child(3) {
-  background-color: rgba(255, 130, 52, 0.119);
+  background-color: rgba(255, 130, 52, 0.16);
 }
 
 .gallery__today span:nth-child(2),
 .gallery__today span:nth-child(4) {
-  background-color: rgba(163, 191, 111, 0.151);
+  border-color: rgba(143, 177, 80, 0.54);
+  background-color: rgba(163, 191, 111, 0.2);
 }
+
+.gallery__today span:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 22px rgba(89, 65, 38, 0.09);
+}
+
+/* =========================================
+   КАРУСЕЛЬ — DESKTOP
+   ========================================= */
 
 .gallery__carousel {
   position: relative;
   z-index: 1;
-  padding: 40px 45px;
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  border-radius: 52px;
-  background: linear-gradient(360deg, rgba(248, 224, 189, 0.923));
+
+  padding: 46px 58px 50px;
+
+  border: 1px solid rgba(226, 173, 103, 0.28);
+  border-radius: 48px;
+
+  background-color: #f7d59f;
+
+  box-shadow: 0 22px 48px rgba(89, 65, 38, 0.1);
+
   overflow: visible;
 }
 
+/*
+  Прибираємо декоративний відблиск.
+*/
 .gallery__carousel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle at top right,
-    rgba(255, 131, 52, 0.08),
-    transparent 30%
-  );
-  pointer-events: none;
+  display: none;
 }
 
 .gallery__slider {
   position: relative;
   z-index: 2;
+
+  width: 100%;
   overflow: hidden;
-  top: -40px;
 }
 
 .gallery__list {
   display: flex;
-  gap: 26px;
+  gap: 24px;
+
   margin: 0;
   padding: 0;
+
   overflow: hidden;
   scroll-behavior: smooth;
   list-style: none;
 }
 
 .gallery__item {
-  flex: 0 0 calc((100% - 78px) / 4);
+  flex: 0 0 calc((100% - 72px) / 4);
   min-width: 0;
 }
 
 .gallery__photo-button {
   display: block;
+
   width: 100%;
   padding: 0;
+
   overflow: hidden;
-  border: none;
-  border-radius: 30px;
-  background: none;
+
+  border: 1px solid rgba(253, 219, 174, 0.72);
+  border-radius: 28px;
+
+  background: transparent;
   cursor: pointer;
-  box-shadow: 0 18px 42px rgba(89, 65, 38, 0.08);
+
+  box-shadow:
+    0 18px 38px rgba(89, 65, 38, 0.11),
+    0 5px 13px rgba(89, 65, 38, 0.05);
 }
 
 .gallery__image {
   display: block;
+
   width: 100%;
   height: 280px;
+
   object-fit: cover;
-  transition: transform 0.35s ease;
+  object-position: center;
+
+  border-radius: inherit;
+
+  filter: saturate(1.05) contrast(1.02);
+
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease;
 }
 
 .gallery__photo-button:hover .gallery__image {
-  transform: scale(1.04);
+  transform: scale(1.035);
+  filter: saturate(1.09) contrast(1.03);
 }
+
+/* =========================================
+   СТРІЛКИ — DESKTOP
+   ========================================= */
 
 .gallery__button {
   position: absolute;
   top: 50%;
   z-index: 5;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 58px;
-  height: 58px;
-  border: none;
+
+  width: 54px;
+  height: 54px;
+
+  border: 1px solid rgba(255, 255, 255, 0.74);
   border-radius: 50%;
-  background-color: rgba(255, 250, 242, 0.94);
-  backdrop-filter: blur(10px);
+
+  background-color: #fff8ee;
+
   color: var(--color-primary);
   font-size: 0;
+
   box-shadow:
-    0 12px 28px rgba(79, 74, 122, 0.08),
+    0 12px 26px rgba(79, 74, 122, 0.08),
     0 4px 10px rgba(255, 131, 52, 0.08);
+
   cursor: pointer;
+
   transform: translateY(-50%);
+
   transition:
     background-color 0.25s ease,
     color 0.25s ease,
@@ -219,14 +331,14 @@
 
 .gallery__button--prev::before {
   content: "‹";
-  font-size: 42px;
+  font-size: 40px;
   line-height: 1;
   transform: translateY(-2px);
 }
 
 .gallery__button--next::before {
   content: "›";
-  font-size: 42px;
+  font-size: 40px;
   line-height: 1;
   transform: translateY(-2px);
 }
@@ -234,15 +346,58 @@
 .gallery__button:hover {
   background-color: var(--color-primary);
   color: var(--color-surface);
+
   transform: translateY(-50%) scale(1.04);
-  box-shadow: 0 16px 34px rgba(255, 131, 52, 0.2);
+
+  box-shadow: 0 16px 32px rgba(255, 131, 52, 0.2);
 }
+
+/* =========================================
+   КРАПОЧКИ
+   ========================================= */
+
+.gallery__dots {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  margin-top: 18px;
+}
+
+.gallery__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+
+  border: 0;
+  border-radius: 999px;
+
+  background-color: rgba(74, 69, 104, 0.2);
+
+  cursor: pointer;
+
+  transition:
+    width 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.gallery__dot.is-active {
+  width: 23px;
+  background-color: var(--color-primary);
+}
+
+/* =========================================
+   МОДАЛЬНЕ ВІКНО
+   ========================================= */
 
 .gallery-modal {
   width: min(92vw, 960px);
   padding: 0;
+
   border: none;
   border-radius: 34px;
+
   background: transparent;
   overflow: visible;
 }
@@ -254,10 +409,14 @@
 
 .gallery-modal__image {
   display: block;
+
   width: 100%;
   max-height: 86vh;
+
   object-fit: contain;
+
   border-radius: 34px;
+
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
 }
 
@@ -266,17 +425,27 @@
   top: -16px;
   right: -16px;
   z-index: 2;
+
   width: 46px;
   height: 46px;
+
   border: none;
   border-radius: 50%;
+
   background-color: var(--color-primary);
   color: var(--color-surface);
+
   font-size: 30px;
   line-height: 1;
+
   cursor: pointer;
+
   box-shadow: 0 14px 30px rgba(255, 111, 67, 0.28);
 }
+
+/* =========================================
+   ДО 1200 PX
+   ========================================= */
 
 @media (max-width: 1200px) {
   .gallery__decor-kangaroo {
@@ -284,29 +453,25 @@
   }
 
   .gallery__carousel {
-    padding: 56px 64px 46px;
+    padding: 48px 60px;
   }
 
   .gallery__item {
-    flex-basis: calc((100% - 52px) / 3);
+    flex-basis: calc((100% - 48px) / 3);
   }
 
   .gallery__image {
     height: 285px;
   }
-
-  .gallery__button--prev {
-    left: 14px;
-  }
-
-  .gallery__button--next {
-    right: 14px;
-  }
 }
+
+/* =========================================
+   ДО 992 PX
+   ========================================= */
 
 @media (max-width: 992px) {
   .gallery {
-    padding: 54px 0 70px;
+    padding: 56px 0 68px;
   }
 
   .gallery__title {
@@ -318,11 +483,11 @@
   }
 
   .gallery__carousel {
-    padding: 46px 58px 40px;
+    padding: 42px 56px;
   }
 
   .gallery__item {
-    flex-basis: calc((100% - 26px) / 2);
+    flex-basis: calc((100% - 24px) / 2);
   }
 
   .gallery__image {
@@ -330,69 +495,443 @@
   }
 }
 
+/* =========================================
+   GALLERY — MOBILE
+   ========================================= */
+
 @media (max-width: 768px) {
   .gallery {
-    padding: 46px 0 64px;
+    padding: 35px 0;
+
+    /*
+      Яскравіший, але чистий мобільний фон.
+      Без radial-gradient і без плямистих відблисків.
+    */
+    background: linear-gradient(
+      180deg,
+      #ffdcae 0%,
+      #ffe3b9 34%,
+      #ffe8c8 66%,
+      #ffedd8 100%
+    );
+  }
+
+  .gallery::before {
+    display: none;
+  }
+
+  .gallery::after {
+    height: 65px;
+
+    background: linear-gradient(
+      180deg,
+      rgba(255, 237, 216, 0),
+      var(--color-bg)
+    );
+  }
+
+  .gallery .container {
+    width: 100%;
+    max-width: 100%;
+
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .gallery__top {
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 28px;
   }
 
   .gallery__eyebrow {
-    margin-bottom: 12px;
+    margin-bottom: 13px;
+
     font-size: 13px;
+    letter-spacing: 0.035em;
   }
 
   .gallery__title {
-    font-size: 30px;
+    max-width: 280px;
+
+    font-size: 31px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
 
   .gallery__text {
-    margin-top: 14px;
+    max-width: 100%;
+    margin-top: 17px;
+
+    color: #66637a;
     font-size: 15px;
     line-height: 1.55;
   }
 
+  /* =========================================
+     КЕНГУРУ — ЗНАЧЕННЯ НЕ ЗМІНЕНО
+     ========================================= */
+
+  .gallery__decor-kangaroo {
+    position: absolute;
+    top: 12px;
+    right: -5px;
+    z-index: 1;
+
+    display: block;
+
+    width: 160px;
+    height: auto;
+    margin: 0;
+
+    opacity: 1;
+
+    filter: drop-shadow(
+      0 12px 20px rgba(89, 65, 38, 0.13)
+    );
+
+    transform: rotate(1deg);
+  }
+
+  /* =========================================
+     ТЕГИ
+     ========================================= */
+
   .gallery__today {
-    gap: 10px;
-    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+
+    width: 100%;
+    max-width: 100%;
+    margin-top: 24px;
   }
 
   .gallery__today span {
-    padding: 8px 14px;
-    font-size: 13px;
+    width: 100%;
+    min-height: 39px;
+    padding: 8px 9px;
+
+    border-width: 1px;
+
+    font-size: 12px;
+    text-align: center;
+
+    box-shadow: 0 6px 14px rgba(89, 65, 38, 0.05);
   }
+
+  .gallery__today span:nth-child(1),
+  .gallery__today span:nth-child(3) {
+    background-color: rgba(255, 130, 52, 0.14);
+  }
+
+  .gallery__today span:nth-child(2),
+  .gallery__today span:nth-child(4) {
+    background-color: rgba(163, 191, 111, 0.18);
+  }
+
+  /* =========================================
+     МОБІЛЬНА ГАЛЕРЕЯ
+     ========================================= */
 
   .gallery__carousel {
-    margin-top: 32px;
-    padding: 34px 48px;
-    border-radius: 36px;
+    width: 100%;
+    margin-top: 27px;
+    padding: 0;
+
+    border: 0;
+    border-radius: 0;
+
+    background: transparent;
+    box-shadow: none;
   }
 
-  .gallery__item {
-    flex-basis: 100%;
+  .gallery__carousel::before {
+    display: none;
+  }
+
+  .gallery__slider {
+    width: calc(100% + 18px);
+    overflow: hidden;
+  }
+
+  .gallery__list {
+    display: flex;
+    gap: 12px;
+
+    margin: 0;
+    padding: 0 18px 0 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+
+    scrollbar-width: none;
+
+    /*
+      Одноразова легка підказка,
+      що галерею можна гортати.
+    */
+    animation: gallery-swipe-hint 2.4s ease-in-out 0.8s 1;
+  }
+
+
+  .gallery__list::-webkit-scrollbar {
+    display: none;
+  }
+
+ .gallery__item {
+    /*
+      Фото займає приблизно 88% ширини,
+      тому наступне вже трохи видно справа.
+    */
+    flex: 0 0 88%;
+    width: 88%;
+    min-width: 0;
+
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
 
   .gallery__photo-button {
-    border-radius: 24px;
+    width: 100%;
+  }
+
+  .gallery__photo-button {
+    display: block;
+
+    width: 100%;
+    height: 245px;
+    padding: 0;
+
+    overflow: hidden;
+
+   
+    border-radius: 28px;
+
+    background: transparent;
+
+    box-shadow:
+     0 15px 30px rgba(89, 65, 38, 0.12),
+      0 4px 10px rgba(89, 65, 38, 0.05);
   }
 
   .gallery__image {
-    height: 260px;
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: inherit;
+    background: transparent;
+
+    transform: none;
   }
+
+  .gallery__photo-button:hover .gallery__image {
+    transform: none;
+  }
+
+  /*
+    За потреби позицію окремих фото можна
+    підлаштувати без зміни їхнього розміру.
+  */
+
+  .gallery__item:nth-child(1) .gallery__image {
+    object-position: center;
+  }
+
+  .gallery__item:nth-child(2) .gallery__image {
+    object-position: center 35%;
+  }
+
+  .gallery__item:nth-child(3) .gallery__image {
+    object-position: center 40%;
+  }
+
+  .gallery__item:nth-child(4) .gallery__image {
+    object-position: center;
+  }
+
+  /* На мобільному стрілки прибрані */
 
   .gallery__button {
-    width: 44px;
-    height: 44px;
+    display: none;
   }
 
-  .gallery__button--prev {
-    left: 8px;
+  /* Крапочки */
+
+  .gallery__dots {
+    display: flex;
+  }
+}
+
+/* =========================================
+   GALLERY — 320–360 PX
+   ========================================= */
+
+@media (max-width: 360px) {
+  .gallery {
+    padding: 35px 0;
+
+    background: linear-gradient(
+      180deg,
+      #ffd9a7 0%,
+      #ffe0b2 36%,
+      #ffe6c2 68%,
+      #ffecd3 100%
+    );
   }
 
-  .gallery__button--next {
-    right: 8px;
+  .gallery .container {
+    padding-right: 14px;
+    padding-left: 14px;
   }
 
-  .gallery__button--prev::before,
-  .gallery__button--next::before {
-    font-size: 34px;
+  .gallery__top {
+    margin-bottom: 25px;
+  }
+
+  .gallery__eyebrow {
+    margin-bottom: 11px;
+    font-size: 11.5px;
+  }
+
+  .gallery__title {
+    max-width: 270px;
+
+    font-size: 27px;
+    line-height: 1.1;
+  }
+
+  .gallery__text {
+    max-width: 292px;
+    margin-top: 15px;
+
+    font-size: 13.5px;
+    line-height: 1.52;
+  }
+
+  /* =========================================
+     КЕНГУРУ — ЗНАЧЕННЯ НЕ ЗМІНЕНО
+     ========================================= */
+
+  .gallery__decor-kangaroo {
+    top: 5px;
+    right: -40px;
+
+    width: 150px;
+  }
+
+  .gallery__today {
+    gap: 8px;
+    margin-top: 21px;
+  }
+
+  .gallery__today span {
+    min-height: 37px;
+    padding: 7px 7px;
+
+    font-size: 10.5px;
+  }
+
+  .gallery__carousel {
+    margin-top: 24px;
+  }
+
+  /*
+    Фото нижче, без зовнішнього кольорового фону.
+  */
+
+  .gallery__photo-button {
+    height: 215px;
+
+    border-width: 2px;
+    border-radius: 24px;
+
+    background: transparent;
+
+    box-shadow:
+      0 15px 30px rgba(89, 65, 38, 0.12),
+      0 4px 10px rgba(89, 65, 38, 0.05);
+  }
+
+  .gallery__image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: inherit;
+    background: transparent;
+  }
+
+  .gallery__item:nth-child(2) .gallery__image {
+    object-position: center 35%;
+  }
+
+  .gallery__item:nth-child(3) .gallery__image {
+    object-position: center 40%;
+  }
+
+  .gallery__dots {
+    gap: 6px;
+    margin-top: 16px;
+  }
+
+  .gallery__dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .gallery__dot.is-active {
+    width: 21px;
+  }
+
+    .gallery__slider {
+    width: calc(100% + 14px);
+  }
+
+  .gallery__list {
+    gap: 10px;
+    padding-right: 14px;
+  }
+
+  .gallery__item {
+    flex-basis: 86%;
+    width: 86%;
+  }
+}
+
+@keyframes gallery-swipe-hint {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  35% {
+    transform: translateX(-14px);
+  }
+
+  58% {
+    transform: translateX(-14px);
+  }
+}
+
+/* Для людей, які вимкнули анімації в системі */
+@media (prefers-reduced-motion: reduce) {
+  .gallery__list {
+    animation: none;
+    scroll-behavior: auto;
   }
 }

@@ -1,12 +1,24 @@
 .benefits {
-  padding: 60px 0 60px;
-  background-color: var(--color-bg);
-}
-
-.benefits__inner {
   position: relative;
+  overflow: hidden;
+  margin-top: -22px;
+  padding: 25px 0 76px;
+
+  background: linear-gradient(
+    180deg,
+    #fff5e9 0%,
+    #fff4e7 12%,
+    #fff1df 28%,
+    #ffedd8 46%,
+    #ffe8cf 68%,
+    #fff0df 100%
+  );
 }
 
+.benefits::before,
+.benefits::after {
+  display: none;
+}
 /* Верх секції */
 
 .benefits__content {
@@ -14,20 +26,20 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin-bottom: 34px;
+  margin-bottom: 40px;
   text-align: center;
 }
 
 .benefits__title {
-  font-size: 42px;
-  line-height: 1.14;
+  font-size: 44px;
+  line-height: 1.12;
   font-weight: 800;
   color: var(--color-heading);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .benefits__decor-icon {
-  width: 58px;
+  width: 60px;
   height: auto;
   transform: translateY(-6px) rotate(-8deg);
 }
@@ -37,33 +49,81 @@
 .benefits__list {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 24px;
+  gap: 22px;
   margin: 0;
   padding: 0;
   list-style: none;
-  
 }
 
 /* Одна картка */
 
 .benefits__item {
-  min-height: 270px;
-  padding: 32px 22px 28px;
-  border: 1px solid rgba(241, 228, 211, 0.72);
-  box-shadow: 0 20px 48px rgba(89, 65, 38, 0.08);
+  position: relative;
+  min-height: 280px;
+  padding: 28px 20px 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 26px;
+
+  background: rgba(255, 250, 243, 0.78);
+  backdrop-filter: blur(12px);
+
+  box-shadow:
+    0 20px 42px rgba(89, 65, 38, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+
   text-align: center;
+
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-  background-color: rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(10px);
-  border-radius: 20px;
-  padding: 16px;
+    transform 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.benefits__item:nth-child(1) {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 245, 214, 0.92),
+    rgba(255, 250, 240, 0.82)
+  );
+}
+
+.benefits__item:nth-child(2) {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 232, 224, 0.9),
+    rgba(255, 248, 243, 0.82)
+  );
+}
+
+.benefits__item:nth-child(3) {
+  background: linear-gradient(
+    180deg,
+    rgba(238, 247, 219, 0.92),
+    rgba(250, 252, 244, 0.84)
+  );
+}
+
+.benefits__item:nth-child(4) {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 240, 201, 0.92),
+    rgba(255, 250, 240, 0.84)
+  );
+}
+
+.benefits__item:nth-child(5) {
+  background: linear-gradient(
+    180deg,
+    rgba(233, 242, 255, 0.9),
+    rgba(250, 252, 255, 0.84)
+  );
 }
 
 .benefits__item:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 28px 62px rgba(89, 65, 38, 0.13);
+  transform: translateY(-8px);
+  box-shadow:
+    0 30px 66px rgba(89, 65, 38, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 /* Іконка */
@@ -72,20 +132,60 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 86px;
-  height: 86px;
+
+  width: 84px;
+  height: 84px;
   margin: 0 auto 20px;
+
   border-radius: 50%;
-  background-color: #c6e09169;
+
+  background: linear-gradient(
+    180deg,
+    rgba(210, 230, 170, 0.78),
+    rgba(194, 221, 141, 0.48)
+  );
+
   box-shadow:
-    inset 0 0 0 px rgba(255, 255, 255, 0.24),
-    0 14px 30px rgba(89, 65, 38, 0.06);
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 14px 28px rgba(89, 65, 38, 0.08);
+}
+
+.benefits__item:nth-child(2) .benefits__icon {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 206, 194, 0.82),
+    rgba(255, 182, 166, 0.5)
+  );
+}
+
+.benefits__item:nth-child(3) .benefits__icon {
+  background: linear-gradient(
+    180deg,
+    rgba(223, 238, 184, 0.84),
+    rgba(185, 214, 124, 0.5)
+  );
+}
+
+.benefits__item:nth-child(4) .benefits__icon {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 224, 148, 0.84),
+    rgba(255, 197, 83, 0.5)
+  );
+}
+
+.benefits__item:nth-child(5) .benefits__icon {
+  background: linear-gradient(
+    180deg,
+    rgba(208, 224, 255, 0.84),
+    rgba(165, 193, 246, 0.48)
+  );
 }
 
 .benefits__icon img {
   display: block;
-  width: 78px;
-  height: 78px;
+  width: 74px;
+  height: 74px;
   object-fit: contain;
 }
 
@@ -93,63 +193,191 @@
 
 .benefits__item-title {
   display: block;
-  font-size: 17px;
-  line-height: 1.3;
+  font-size: 18px;
+  line-height: 1.28;
   font-weight: 800;
   color: var(--color-heading);
 }
 
 .benefits__item-text {
-  margin-top: 11px;
+  margin-top: 12px;
   font-size: 14px;
-  line-height: 1.55;
+  line-height: 1.58;
   color: var(--color-text-soft);
 }
 
-/* Адаптив */
-
-@media (max-width: 1200px) {
-  .benefits__list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
+/* =========================================
+   BENEFITS — MOBILE
+   ========================================= */
 
 @media (max-width: 768px) {
   .benefits {
-    padding: 44px 0;
+    position: relative;
+    overflow: hidden;
+    margin-top: -10px;
+    padding: 72px 0 52px;
+    background: linear-gradient(
+      360deg,
+      #fff5e9 0%,
+      #fff3e4 18%,
+      #ffefdc 42%,
+      #ffe9d1 72%,
+      #fff0df 100%
+    );
   }
 
+  .benefits::before,
+  .benefits::after {
+    display: none;
+  }
+
+  .benefits .container {
+    width: 100%;
+    max-width: 100%;
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .benefits__inner {
+    width: 100%;
+  }
+
+  /* Верх */
   .benefits__content {
+    position: relative;
+    display: flex;
     justify-content: center;
-    gap: 10px;
-    margin-bottom: 24px;
+    margin-bottom: 28px;
     text-align: center;
   }
 
   .benefits__title {
-    font-size: 30px;
+    max-width: 290px;
+    padding-right: 26px;
+    font-size: 31px;
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+  }
+
+  .benefits__decor-icon {
+    position: absolute;
+    left: 280px;
+    width: 52px;
+    margin-top: 30px;
+    transform: rotate(-6deg);
+    opacity: 0.9;
+  }
+
+  /* Сітка */
+  .benefits__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+  }
+
+  .benefits__item {
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    padding: 20px 13px 18px;
+    border-radius: 22px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    box-shadow:
+      0 14px 30px rgba(89, 65, 38, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.58);
+  }
+
+  .benefits__item:hover {
+    transform: none;
+  }
+
+  .benefits__icon {
+    flex-shrink: 0;
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 14px;
+  }
+
+  .benefits__icon img {
+    width: 58px;
+    height: 58px;
+  }
+
+  .benefits__item-title {
+    width: 100%;
+    font-size: 14px;
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+  }
+
+  .benefits__item-text {
+    width: 100%;
+    margin-top: 8px;
+    font-size: 11.5px;
+    line-height: 1.42;
+    overflow-wrap: anywhere;
+  }
+
+  /* 5-та картка — така ж по ширині, але по центру */
+  .benefits__item:nth-child(5) {
+    grid-column: 1 / -1;
+    width: calc(50% - 7px);
+    min-height: 0;
+    justify-self: center;
+  }
+}
+
+/* =========================================
+   BENEFITS — 320–360 PX
+   ========================================= */
+
+@media (max-width: 360px) {
+  .benefits {
+    margin-top: -12px;
+    padding: 64px 0 46px;
+  }
+
+  .benefits .container {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .benefits__content {
+    margin-bottom: 24px;
+  }
+
+  .benefits__title {
+    max-width: 255px;
+    padding-right: 20px;
+    font-size: 27px;
     line-height: 1.12;
   }
 
   .benefits__decor-icon {
-    width: 40px;
+    top: -5px;
+  left: 220px;
+    width: 53px;
   }
 
   .benefits__list {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
   }
 
   .benefits__item {
-    min-height: auto;
-    padding: 20px 16px;
-    border-radius: 22px;
+    padding: 17px 10px 16px;
+    border-radius: 20px;
   }
 
   .benefits__icon {
-    width: 64px;
-    height: 64px;
-    margin-bottom: 14px;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 12px;
   }
 
   .benefits__icon img {
@@ -158,22 +386,16 @@
   }
 
   .benefits__item-title {
-    font-size: 16px;
+    font-size: 12.5px;
   }
 
   .benefits__item-text {
-    margin-top: 8px;
-    font-size: 13px;
-    line-height: 1.45;
-  }
-}
-
-@media (max-width: 420px) {
-  .benefits__title {
-    font-size: 27px;
+    margin-top: 7px;
+    font-size: 10px;
+    line-height: 1.38;
   }
 
-  .benefits__content {
-    align-items: flex-start;
+  .benefits__item:nth-child(5) {
+    width: calc(50% - 6px);
   }
 }
