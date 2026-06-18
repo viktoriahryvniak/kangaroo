@@ -2,7 +2,7 @@
   position: relative;
   overflow: hidden;
   margin-top: -22px;
-  padding: 25px 0 76px;
+  padding: 70px 0 76px;
 
   background: linear-gradient(
     180deg,
@@ -28,20 +28,28 @@
   gap: 14px;
   margin-bottom: 40px;
   text-align: center;
+  position: relative;
 }
 
 .benefits__title {
   font-size: 44px;
+  max-width: 590px;
   line-height: 1.12;
   font-weight: 800;
   color: var(--color-heading);
   letter-spacing: -0.025em;
+   align-items: center;
+ text-align: center;
+ justify-content: center;
+ margin-bottom: 10px;
 }
 
 .benefits__decor-icon {
-  width: 60px;
+  width: 320px;
   height: auto;
-  transform: translateY(-6px) rotate(-8deg);
+  transform: translateY(-7px) rotate(-8deg);
+ margin-left: -850px;
+position:absolute
 }
 
 /* Список карток */
@@ -70,7 +78,7 @@
 
   box-shadow:
     0 20px 42px rgba(89, 65, 38, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    inset 0 1px 0 rgba(255, 222, 164, 0.72);
 
   text-align: center;
 
@@ -147,7 +155,7 @@
 
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    0 14px 28px rgba(89, 65, 38, 0.08);
+    0 14px 28px rgba(249, 218, 183, 0.493);
 }
 
 .benefits__item:nth-child(2) .benefits__icon {
@@ -252,20 +260,22 @@
   }
 
   .benefits__title {
-    max-width: 290px;
-    padding-right: 26px;
-    font-size: 31px;
-    line-height: 1.14;
+    max-width: 285px;
+    padding-right: 62px;
+    font-size: 30px;
+    line-height: 1.12;
     letter-spacing: -0.03em;
   }
 
   .benefits__decor-icon {
     position: absolute;
-    left: 280px;
-    width: 52px;
-    margin-top: 30px;
-    transform: rotate(-6deg);
-    opacity: 0.9;
+    top: -50px;
+    right: 54px;
+    left: auto;
+    width: 190px;
+    margin-top: 0;
+    opacity: 1;
+     transform: translateY(-3px) rotate(-2deg);
   }
 
   /* Сітка */
@@ -340,7 +350,7 @@
 @media (max-width: 360px) {
   .benefits {
     margin-top: -12px;
-    padding: 64px 0 46px;
+    padding: 24px 0 46px;
   }
 
   .benefits .container {
@@ -353,16 +363,19 @@
   }
 
   .benefits__title {
-    max-width: 255px;
-    padding-right: 20px;
-    font-size: 27px;
+    max-width: 250px;
+    padding-right: 58px;
+    font-size: 26px;
     line-height: 1.12;
+    margin-bottom: 5px;
+    margin-top: 10px;
   }
 
   .benefits__decor-icon {
-    top: -5px;
-  left: 220px;
-    width: 53px;
+    top: -20px;
+    right: -50px;
+    left: auto;
+    width: 170px;
   }
 
   .benefits__list {
@@ -372,6 +385,7 @@
   .benefits__item {
     padding: 17px 10px 16px;
     border-radius: 20px;
+    margin-top: -5px;
   }
 
   .benefits__icon {
@@ -386,7 +400,7 @@
   }
 
   .benefits__item-title {
-    font-size: 12.5px;
+    font-size: 11px;
   }
 
   .benefits__item-text {
