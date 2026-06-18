@@ -202,7 +202,7 @@
 .hero__feature-title {
   display: block;
 
-  color: var(--color-text);
+  color: var(--color-heading);
   font-size: 16px;
   font-weight: 700;
   line-height: 1.25;
@@ -300,10 +300,11 @@
 
 
   .hero__text {
-    max-width: 310px;
+    max-width: 340px;
     margin-top: 16px;
-    font-size: 16px;
-    line-height: 1.55;
+    font-size: 20px;
+    line-height: 1.5;
+    
   }
 
   .hero__media {
@@ -332,22 +333,22 @@
   }
 
   .hero__feature-icon {
-    width: 52px;
-    height: 52px;
+    width: 73px;
+    height: 73px;
     margin-bottom: 9px;
   }
 
   .hero__feature-icon img {
-    width: 28px;
-    height: 28px;
+    width: 38px;
+    height: 38px;
   }
 
   .hero__feature-title {
-    font-size: 13px;
+    font-size: 17x;
   }
 
   .hero__feature-text {
-    font-size: 11px;
+    font-size: 14px;
   }
 }
 
