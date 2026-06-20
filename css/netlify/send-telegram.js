@@ -1,4 +1,4 @@
-export async function handler(event) {
+exports.handler = async function (event) {
   if (event.httpMethod !== "POST") {
     return {
       statusCode: 405,
@@ -25,7 +25,7 @@ export async function handler(event) {
       return {
         statusCode: 500,
         body: JSON.stringify({
-          message: "Telegram налаштування відсутні",
+          message: "Немає Telegram token або chat_id",
         }),
       };
     }
@@ -37,23 +37,31 @@ export async function handler(event) {
 📞 Телефон: ${phone}
 
 🌐 Сторінка: ${page || "Не вказано"}
-    `;
+`;
 
     const telegramUrl = `https://api.telegram.org/bot${token}/sendMessage`;
 
-    const response = await fetch(telegramUrl, {
+    const telegramResponse = await fetch(telegramUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
         chat_id: chatId,
-        text,
+        text: text,
       }),
     });
 
-    if (!response.ok) {
-      throw new Error("Telegram error");
+    const telegramData = await telegramResponse.json();
+
+    if (!telegramResponse.ok) {
+      return {
+        statusCode: 500,
+        body: JSON.stringify({
+          message: "Telegram не прийняв повідомлення",
+          telegramError: telegramData,
+        }),
+      };
     }
 
     return {
@@ -67,7 +75,8 @@ export async function handler(event) {
       statusCode: 500,
       body: JSON.stringify({
         message: "Помилка сервера",
+        error: error.message,
       }),
     };
   }
-}
+};
