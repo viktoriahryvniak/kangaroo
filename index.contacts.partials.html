@@ -19,6 +19,7 @@
           <li class="contacts__item">Розкажемо про адаптацію дитини</li>
           <li class="contacts__item">Підкажемо умови відвідування</li>
         </ul>
+
         <img
           class="contacts__decor"
           src="img/kangaroo-footer.png"
@@ -34,27 +35,49 @@
         </a>
 
         <p class="contacts__card-text">
-          Оберіть зручний спосіб зв’язку — зателефонуйте або напишіть у
-          Telegram.
+          Залиште ім’я та номер телефону — ми зв’яжемось із вами та узгодимо
+          зручний час для знайомства.
         </p>
 
-        <div class="contacts__actions">
-          <a
-            class="contacts__button contacts__button--primary"
-            href="tel:+380679495034"
-          >
-            Зателефонувати
-          </a>
+        <form class="contact-form" id="contact-form">
+          <label class="contact-form__field">
+            <span>Ваше ім’я</span>
+            <input
+              type="text"
+              name="name"
+              placeholder="Наприклад, Олена"
+              required
+            />
+          </label>
 
-          <a
-            class="contacts__button contacts__button--secondary"
-            href="https://t.me/your_username"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Написати в Telegram
-          </a>
-        </div>
+          <label class="contact-form__field">
+            <span>Номер телефону</span>
+            <input
+              type="tel"
+              name="phone"
+              placeholder="+380"
+              required
+            />
+          </label>
+
+          <div class="contacts__actions">
+            <a
+              class="contacts__button contacts__button--primary"
+              href="tel:+380679495034"
+            >
+              Зателефонувати
+            </a>
+
+            <button
+              class="contacts__button contacts__button--secondary"
+              type="submit"
+            >
+              Надіслати заявку
+            </button>
+          </div>
+
+          <p class="contact-form__status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </div>

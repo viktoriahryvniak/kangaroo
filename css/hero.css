@@ -3,13 +3,25 @@
    ========================================= */
 
 .hero {
- position: relative;
+  position: relative;
   overflow: hidden;
   padding: 28px 16px 34px;
   background:
-    radial-gradient(circle at 12% 24%, rgba(255, 195, 210, 0.32) 0 76px, transparent 78px),
-    radial-gradient(circle at 96% 56%, rgba(183, 222, 138, 0.24) 0 120px, transparent 122px),
-    linear-gradient(180deg, var(--color-bg-peach) 0%, var(--color-bg-cream) 100%);
+    radial-gradient(
+      circle at 12% 24%,
+      rgba(255, 195, 210, 0.32) 0 76px,
+      transparent 78px
+    ),
+    radial-gradient(
+      circle at 96% 56%,
+      rgba(183, 222, 138, 0.24) 0 120px,
+      transparent 122px
+    ),
+    linear-gradient(
+      180deg,
+      var(--color-bg-peach) 0%,
+      var(--color-bg-cream) 100%
+    );
 }
 
 /* Легка декоративна пляма */
@@ -55,7 +67,7 @@
   width: 100%;
   max-width: 610px;
   align-self: end;
-   transform: translateY(-28px);
+  transform: translateY(-28px);
 }
 
 .hero__title {
@@ -136,7 +148,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(110px, 1fr));
   gap: 18px;
-    transform: translateY(-1px);
+  transform: translateY(-1px);
 
   width: 100%;
   max-width: 610px;
@@ -261,7 +273,6 @@
   }
 }
 
-
 @media (max-width: 768px) {
   .hero {
     padding: 28px 16px 36px;
@@ -297,14 +308,11 @@
     line-height: 1.08;
   }
 
-
-
   .hero__text {
     max-width: 340px;
     margin-top: 16px;
     font-size: 20px;
     line-height: 1.5;
-    
   }
 
   .hero__media {
@@ -333,18 +341,18 @@
   }
 
   .hero__feature-icon {
-    width: 73px;
-    height: 73px;
+    width: 63px;
+    height: 63px;
     margin-bottom: 9px;
   }
 
   .hero__feature-icon img {
-    width: 38px;
-    height: 38px;
+    width: 30px;
+    height: 30px;
   }
 
   .hero__feature-title {
-    font-size: 17x;
+    font-size: 17px;
   }
 
   .hero__feature-text {
@@ -352,23 +360,23 @@
   }
 }
 
-
 @media (max-width: 360px) {
   .hero {
-    padding: 24px 14px 32px;
+    padding: 24px 13px 32px;
   }
 
   .hero__title {
-    max-width: 292px;
+    max-width: 320px;
     font-size: 31px;
   }
 
   .hero__text {
     max-width: 292px;
-    font-size: 15px;
+    font-size: 16px;
+    line-height: 1.3;
   }
 
- .hero__image-wrapper {
+  .hero__image-wrapper {
     width: calc(100% + 4px);
     margin-left: -2px;
     margin-right: -2px;
@@ -380,5 +388,24 @@
 
   .hero__features {
     gap: 16px 10px;
+  }
+
+  .hero__feature-icon {
+    width: 53px;
+    height: 53px;
+    margin-bottom: 9px;
+  }
+
+  .hero__feature-icon img {
+    width: 25px;
+    height: 25px;
+  }
+
+  .hero__feature-title {
+    font-size: 13x;
+  }
+
+  .hero__feature-text {
+    font-size: 10px;
   }
 }

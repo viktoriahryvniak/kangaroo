@@ -1,5 +1,5 @@
-<section class="gallery">
-   <div class="section-blend section-blend--top"></div>
+<section class="gallery" id="gallery">
+  <div class="section-blend section-blend--top"></div>
   <div class="container">
     <div class="gallery__top">
       <p class="gallery__eyebrow">Живі кадри з нашого дня</p>
@@ -393,10 +393,27 @@
       </button>
     </div>
   </div>
-
   <dialog class="gallery-modal">
-    <button class="gallery-modal__close" type="button">×</button>
+    <button
+      class="gallery-modal__close"
+      type="button"
+      aria-label="Закрити фото"
+    >
+      ×
+    </button>
+
+    <button
+      class="gallery-modal__nav gallery-modal__nav--prev"
+      type="button"
+      aria-label="Попереднє фото"
+    ></button>
 
     <img class="gallery-modal__image" src="" alt="" />
+
+    <button
+      class="gallery-modal__nav gallery-modal__nav--next"
+      type="button"
+      aria-label="Наступне фото"
+    ></button>
   </dialog>
 </section>

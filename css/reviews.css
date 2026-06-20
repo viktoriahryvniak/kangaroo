@@ -109,11 +109,28 @@
 .reviews__list {
   display: flex;
   gap: 28px;
+
   margin: 0;
-  padding: 0;
-  overflow: visible;
+  padding: 34px 0 24px;
+
+  overflow-x: auto;
+ overflow-x: auto;
+
   scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
   list-style: none;
+}
+
+.reviews__list::-webkit-scrollbar {
+  display: none;
+}
+
+.reviews__item {
+  flex: 0 0 calc((100% - 56px) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
 }
 
 .reviews__item {
@@ -609,7 +626,7 @@
     position: relative;
     z-index: 2;
 
-    width: calc(100% + 36px);
+    width: calc(100% + 39px);
     margin-top: 22px;
     margin-right: -18px;
     margin-left: -18px;
@@ -1071,8 +1088,8 @@
   }
 
   .reviews__decor--kangaroo {
-    width: 182px;
-    margin-top: -30px;
+    width: 212px;
+    margin-top: -20px;
   }
 
   .reviews__title {
@@ -1086,9 +1103,9 @@
   }
 
   .reviews__text {
-    max-width: 270px;
-
-    font-size: 13px;
+    max-width: 292px;
+    font-size: 15px;
+    line-height: 1.5;
   }
 
   .reviews__slider {
@@ -1107,12 +1124,12 @@
   }
 
   .reviews__item {
-    flex-basis: calc(100vw - 42px);
+    flex-basis: calc(100vw - 65px);
     width: calc(100vw - 42px);
   }
 
   .reviews__card {
-    min-height: 280px;
+    min-height: 250px;
     padding: 63px 16px 23px;
 
     border-radius: 24px;
@@ -1153,23 +1170,26 @@
   }
 
   .reviews__google {
-    padding: 18px 13px;
+    padding: 16px 10px;
+    max-height: 300px;
   }
 
   .reviews__google-icon {
-    width: 54px;
-    height: 54px;
+    width: 40px;
+    height: 40px;
 
-    font-size: 26px;
+    font-size: 23px;
   }
 
   .reviews__google-title {
-    font-size: 17px;
+    font-size: 14px;
+    font-weight: 900;
+    
   }
 
   .reviews__google-link {
-    max-width: 225px;
+    max-width: 230px;
 
-    font-size: 12.5px;
+    font-size: 13px;
   }
 }

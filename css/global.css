@@ -89,6 +89,7 @@ body {
   overflow-x: hidden;
   overflow-y: auto;
    font-family: "Baloo 2", "Nunito", Arial, sans-serif;
+   scroll-behavior: smooth;
 
 }
 

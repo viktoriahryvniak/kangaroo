@@ -38,18 +38,18 @@
   font-weight: 800;
   color: var(--color-heading);
   letter-spacing: -0.025em;
-   align-items: center;
- text-align: center;
- justify-content: center;
- margin-bottom: 10px;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  margin-bottom: 10px;
 }
 
 .benefits__decor-icon {
   width: 320px;
   height: auto;
   transform: translateY(-7px) rotate(-8deg);
- margin-left: -850px;
-position:absolute
+  margin-left: -850px;
+  position: absolute;
 }
 
 /* Список карток */
@@ -269,13 +269,13 @@ position:absolute
 
   .benefits__decor-icon {
     position: absolute;
-    top: -30px;
-    right: -20px;
+    top: -35px;
+    right: -30px;
     left: auto;
     width: 190px;
     margin-top: 0;
     opacity: 1;
-     transform: translateY(-3px) rotate(-2deg);
+    transform: translateY(-3px) rotate(-2deg);
   }
 
   /* Сітка */
@@ -303,6 +303,9 @@ position:absolute
       inset 0 1px 0 rgba(255, 255, 255, 0.58);
   }
 
+  .benefits__item:nth-child(5) {
+    display: none;
+  }
   .benefits__item:hover {
     transform: none;
   }
@@ -379,13 +382,17 @@ position:absolute
   }
 
   .benefits__list {
-    gap: 12px;
+    gap: 15px;
   }
 
   .benefits__item {
     padding: 17px 10px 16px;
     border-radius: 20px;
     margin-top: -5px;
+  }
+
+  .benefits__item:nth-child(5) {
+    display: none;
   }
 
   .benefits__icon {

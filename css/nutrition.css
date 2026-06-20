@@ -1,13 +1,13 @@
 .nutrition {
   padding: 22px 0 20px;
-   background: linear-gradient(
-      180deg,
-      #ffe7c9 0%,
-      #fff0dc 16%,
-      #fff7ee 46%,
-      #ffedd4 100%
-    );
-    padding: 15px;
+  background: linear-gradient(
+    180deg,
+    #ffe7c9 0%,
+    #fff0dc 16%,
+    #fff7ee 46%,
+    #ffedd4 100%
+  );
+  padding: 15px;
   overflow: hidden;
 }
 
@@ -84,7 +84,7 @@
 }
 
 .nutrition__feature {
- min-width: 0;
+  min-width: 0;
 }
 
 .nutrition__feature-icon {
@@ -291,7 +291,7 @@
 }
 
 @media (max-width: 768px) {
-   .nutrition {
+  .nutrition {
     background: linear-gradient(
       180deg,
       #ffe7c9 0%,
@@ -324,42 +324,51 @@
     max-width: 320px;
     font-size: 32px;
     line-height: 1.1;
+    margin-top: 30px;
   }
 
   .nutrition__title::after {
-   top: -55px;
-    right: -310px;
+    top: -75px;
+    right: -240px;
     position: relative;
-    width: 60px;
-    height: 60px;
+    width: 0px;
+    height: 0px;
   }
 
   .nutrition__text {
     max-width: 350px;
-    margin-top: -45px;
-    font-size: 17px;
+    margin-top: -5px;
+    font-size: 18px;
     line-height: 1.5;
   }
-
-  .nutrition__features {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+.nutrition__features {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
     max-width: 100%;
-    margin-top: 10px;
+    margin-top: 45px;
   }
 
   .nutrition__feature {
-    display: block;
-    min-height: 150px;
-    padding: 16px 10px 14px;
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    align-items: center;
+    column-gap: 12px;
+    min-height: auto;
+    padding: 10px;
     border-radius: 22px;
-    text-align: center;
+    text-align: left;
   }
 
   .nutrition__feature-icon {
-    width: 58px;
-    height: 58px;
-    margin: 0 auto 12px;
+    grid-row: 1 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 59px;
+    height: 59px;
+    margin: 0;
+    flex-shrink: 0;
   }
 
   .nutrition__feature-icon img {
@@ -368,17 +377,16 @@
   }
 
   .nutrition__feature-title {
-    font-size: 13px;
+    margin: 0;
+    font-size: 16px;
     line-height: 1.25;
-    max-width: 260px;
   }
 
   .nutrition__feature-text {
-    margin-top: 7px;
-    font-size: 14px;
+    margin: 5px 0 0;
+    font-size: 15px;
     line-height: 1.35;
   }
-
   .nutrition__visual {
     max-width: 370px;
     min-height: 245px;
@@ -409,16 +417,16 @@
     max-width: 370px;
     margin: 21px auto 0;
     padding: 12px 16px;
-    margin-top: 18px;
+    margin-top: 35px;
   }
 
   .nutrition__note-text {
-    font-size: 15px;
+    font-size: 17px;
   }
 }
 
 @media (max-width: 360px) {
- .nutrition {
+  .nutrition {
     background: linear-gradient(
       180deg,
       #ffe4c4 0%,
@@ -437,50 +445,54 @@
   .nutrition__title {
     max-width: 292px;
     font-size: 27px;
+    
   }
 
-   .nutrition__title::after {
-    top: -90px;
-    right: -180px;
+  .nutrition__title::after {
+    top: -55px;
+    right: -190px;
     position: relative;
-    width: 60px;
-    height: 60px;
+    width: 0px;
+    height: 0px;
   }
 
   .nutrition__text {
     max-width: 292px;
-    font-size: 13.5px;
-    margin-top: -40px;
+    font-size: 15.5px;
+    line-height: 1.5;
+    margin-top: -10px;
   }
-
   .nutrition__features {
-    gap: 8px;
-margin-top: 5px;
+    gap: 14px;
+    margin-top: 14px;
   }
 
   .nutrition__feature {
-    min-height: 142px;
-    padding: 14px 8px 12px;
+    grid-template-columns: 48px 1fr;
+    column-gap: 10px;
+    padding: 10px;
     border-radius: 20px;
   }
 
   .nutrition__feature-icon {
-    width: 46px;
-    height: 46px;
-    margin-bottom: 10px;
+    width: 48px;
+    height: 48px;
   }
 
   .nutrition__feature-icon img {
-    width: 25px;
-    height: 25px;
+    width: 24px;
+    height: 24px;
   }
 
   .nutrition__feature-title {
-    font-size: 11.5px;
+    font-size: 14px;
+    line-height: 1.25;
   }
 
   .nutrition__feature-text {
-    font-size: 9.5px;
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.3;
   }
 
   .nutrition__visual {
@@ -510,6 +522,6 @@ margin-top: 5px;
   }
 
   .nutrition__note-text {
-    font-size: 12px;
+    font-size: 14px;
   }
 }
