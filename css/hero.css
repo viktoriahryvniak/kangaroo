@@ -124,8 +124,8 @@
 .hero__image-wrapper::before {
   content: "";
   position: absolute;
-  width: 72px;
-  height: 72px;
+  width: 68px;
+  height: 68px;
   right: -10px;
   bottom: -10px;
   z-index: -1;
@@ -146,14 +146,14 @@
   grid-area: features;
 
   display: grid;
-  grid-template-columns: repeat(2, minmax(110px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
+  gap: 22px;
   transform: translateY(-1px);
 
   width: 100%;
-  max-width: 610px;
+  max-width: 740px;
   margin: 0;
-
+  margin-left: -30px;
   align-self: start;
 }
 
@@ -332,32 +332,55 @@
     aspect-ratio: 1 / 0.98;
     filter: saturate(1.12) contrast(1.04) brightness(1.03);
   }
+.hero__features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 12px;
 
-  .hero__features {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px 12px;
-    max-width: 100%;
-    transform: none;
-  }
+  width: 100%;
+  max-width: 390px;
+  margin: 26px auto 0;
 
-  .hero__feature-icon {
-    width: 63px;
-    height: 63px;
-    margin-bottom: 9px;
-  }
+  transform: none;
+}
 
-  .hero__feature-icon img {
-    width: 30px;
-    height: 30px;
-  }
+.hero__feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
 
-  .hero__feature-title {
-    font-size: 17px;
-  }
+  min-width: 0;
+}
 
-  .hero__feature-text {
-    font-size: 14px;
-  }
+.hero__feature-icon {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 12px;
+}
+
+.hero__feature-icon img {
+  width: 30px;
+  height: 30px;
+}
+
+.hero__feature-title {
+  max-width: 150px;
+  margin: 0 auto 6px;
+
+  font-size: 17px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.hero__feature-text {
+  max-width: 145px;
+  margin: 0 auto;
+
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: center;
+}
 }
 
 @media (max-width: 360px) {
@@ -387,25 +410,29 @@
   }
 
   .hero__features {
-    gap: 16px 10px;
+    max-width: 320px;
+    gap: 20px 8px;
+    margin-top: 22px;
   }
 
   .hero__feature-icon {
-    width: 53px;
-    height: 53px;
-    margin-bottom: 9px;
+    width: 62px;
+    height: 62px;
+    margin-bottom: 10px;
   }
 
   .hero__feature-icon img {
-    width: 25px;
-    height: 25px;
+    width: 28px;
+    height: 28px;
   }
 
   .hero__feature-title {
-    font-size: 13x;
+    max-width: 135px;
+    font-size: 15.5px;
   }
 
   .hero__feature-text {
-    font-size: 10px;
+    max-width: 130px;
+    font-size: 13px;
   }
 }

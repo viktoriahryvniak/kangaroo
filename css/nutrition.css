@@ -445,7 +445,7 @@
   .nutrition__title {
     max-width: 292px;
     font-size: 27px;
-    
+    margin-bottom: 10px;
   }
 
   .nutrition__title::after {

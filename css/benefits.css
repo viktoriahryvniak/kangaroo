@@ -2,7 +2,7 @@
   position: relative;
   overflow: hidden;
   margin-top: -22px;
-  padding: 70px 0 76px;
+  padding: 80px 0 76px;
 
   background: linear-gradient(
     180deg,
@@ -49,6 +49,7 @@
   height: auto;
   transform: translateY(-7px) rotate(-8deg);
   margin-left: -850px;
+  padding: 10px;;
   position: absolute;
 }
 
